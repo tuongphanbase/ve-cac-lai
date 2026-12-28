@@ -9,3 +9,4 @@ test('đếm địa danh khớp README',()=>{const n={};D.dd.flat().filter(d=>!d
 test('chỗ đã ghim có toạ độ trong khung, chỗ chưa ghim thì không',()=>{D.dd.flat().forEach(d=>{a.ok(d.nay);if(d.m==='c')a.ok(d.x==null);else a.ok(d.x>100&&d.x<420&&d.y>80&&d.y<720,d.ten)})});
 test('mỗi địa danh có một mục trong danh sách cuối trang',()=>a.equal((h.match(/class="toi"/g)||[]).length,190));
 test('không tải tệp ngoài nào trừ Google Fonts',()=>{const u=[...h.matchAll(/(?:src|<link[^>]*href)="(https?:[^"]+)"/g)].map(m=>m[1]);a.ok(u.every(x=>/^https:\/\/fonts\.(googleapis|gstatic)\.com/.test(x)))});
+test('nét bờ biển và đường thuyền không dày lên khi phóng to',()=>{for(const i of['datl','dgl'])a.match(h,new RegExp('<path id="'+i+'" vector-effect="non-scaling-stroke"'))});

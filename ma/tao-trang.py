@@ -54,7 +54,7 @@ T=f'''<!doctype html>
 <div class="ban">
 <div class="hinh">
 <svg class="lon" role="img" aria-label="Bản đồ bờ biển miền Trung với con thuyền ở chỗ câu vè đang đọc">
-<defs><path id="datl" d="{dat}"/><path id="dgl" d="{duong}"/></defs>
+<defs><path id="datl" vector-effect="non-scaling-stroke" d="{dat}"/><path id="dgl" vector-effect="non-scaling-stroke" d="{duong}"/></defs>
 <g id="the" transform="translate(-900 -250) scale(6)"><use href="#datl" class="dat"/><use href="#dgl" class="duong"/><path id="qua" class="daqua"/></g>
 <g id="tp"></g><g id="pin"></g><g id="nhan"></g><g id="thuyen" transform="translate(300 200)">{GHE}</g></svg>
 <svg class="nho" viewBox="60 70 370 730" aria-hidden="true"><use href="#datl" class="dat"/><use href="#dgl" class="duong" style="stroke-dasharray:none;stroke-width:.8"/><path id="quanho" class="daqua"/><rect id="o" class="o"/><circle id="cham" r="13" fill="var(--than)"/></svg>
