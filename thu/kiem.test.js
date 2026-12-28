@@ -1,0 +1,11 @@
+const test=require('node:test'),a=require('node:assert'),fs=require('fs'),p=require('path');
+const h=fs.readFileSync(p.join(__dirname,'../index.html'),'utf8'),ve=fs.readFileSync(p.join(__dirname,'../ma/ve.txt'),'utf8').trim().split('\n');
+const D=JSON.parse(h.match(/<script type="application\/json" id="dl">([\s\S]*?)<\/script>/)[1]);
+const go=s=>s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
+test('đủ 182 câu, đúng chữ như ve.txt',()=>{a.equal(ve.length,182);a.deepEqual(D.cau,ve);
+  a.deepEqual([...h.matchAll(/<a class="cau[^>]*>([\s\S]*?)<\/a>/g)].map(m=>go(m[1])),ve)});
+test('thuyền không chạy lùi và nằm trên đường vẽ',()=>{a.equal(D.neo.length,182);D.neo.forEach((v,i)=>{a.ok(Number.isFinite(v)&&v<=D.cum.at(-1)+.01);if(i)a.ok(v>=D.neo[i-1])});a.equal(D.cum.length,D.duong.length)});
+test('đếm địa danh khớp README',()=>{const n={};D.dd.flat().filter(d=>!d.lap).forEach(d=>n[d.m]=(n[d.m]||0)+1);a.deepEqual(n,{g:95,x:25,c:69,d:1})});
+test('chỗ đã ghim có toạ độ trong khung, chỗ chưa ghim thì không',()=>{D.dd.flat().forEach(d=>{a.ok(d.nay);if(d.m==='c')a.ok(d.x==null);else a.ok(d.x>100&&d.x<420&&d.y>80&&d.y<720,d.ten)})});
+test('mỗi địa danh có một mục trong danh sách cuối trang',()=>a.equal((h.match(/class="toi"/g)||[]).length,190));
+test('không tải tệp ngoài nào trừ Google Fonts',()=>{const u=[...h.matchAll(/(?:src|<link[^>]*href)="(https?:[^"]+)"/g)].map(m=>m[1]);a.ok(u.every(x=>/^https:\/\/fonts\.(googleapis|gstatic)\.com/.test(x)))});
