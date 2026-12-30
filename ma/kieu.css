@@ -35,8 +35,8 @@ h1,h2,h3,p{margin:0;text-wrap:pretty}
 .lai .gi i{font-style:normal;color:var(--phu)}
 .nut{display:flex;gap:6px;align-items:center}
 .nut button{font:600 15px Signika,"Segoe UI",sans-serif;min-height:44px;min-width:44px;padding:0 12px;border:2px solid var(--chu);background:none;color:var(--chu);border-radius:6px;cursor:pointer;white-space:nowrap}
-.nut .chay{background:var(--than);border-color:var(--than);color:var(--mat)}
-.nut .km{margin-left:auto;font-size:14px;color:var(--phu);text-align:right;line-height:1.25}
+.nut .chay{flex:none;background:var(--than);border-color:var(--than);color:var(--mat)}
+.nut .km{margin-left:auto;min-width:0;font-size:14px;color:var(--phu);text-align:right;line-height:1.25}
 .bai{padding:26px 18px 30px}
 h1{font-size:34px;line-height:1.12;font-weight:700}
 .mo{margin-top:12px;max-width:36em}

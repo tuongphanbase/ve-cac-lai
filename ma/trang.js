@@ -51,7 +51,7 @@ function chon(c,nhay){
  $('#cn').textContent=D.cau[i];
  var h=D.dd[i].map(function(d){return'<p><b>'+esc(d.hien||d.ten)+'.</b> '+esc(d.nay)+(d.m==='c'?' <i>Chưa ghim.</i>':'')+'</p>'}).concat(D.tu[i].map(function(d){return'<p><b>'+esc(d.ten)+'</b>: '+esc(d.nay)+'.</p>'}));
  $('#gi').innerHTML=h.join('')||'<p><i>Câu này không nhắc nơi nào.</i></p>';$('#gi').scrollTop=0;
- $('#km').textContent='Câu '+(i+1)+'/'+D.cau.length+', chừng '+Math.round(D.neo[i]*D.km/10)*10+' km';
+ $('#km').textContent='Câu '+(i+1)+'/'+D.cau.length+', chừng '+Math.round(D.neo[i]*D.km/10)*10+'\u00a0km';
  $('#truoc').disabled=i===0;$('#sau').disabled=i===D.cau.length-1;
  dich=nhinDen(i);tDich=D.neo[i];
  if(nhay){cam={x:dich.x,y:dich.y,s:dich.s};t=tDich;ve()}else if(!raf)raf=requestAnimationFrame(buoc)

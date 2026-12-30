@@ -45,8 +45,8 @@ h1,h2,h3,p{margin:0;text-wrap:pretty}
 .lai .gi i{font-style:normal;color:var(--phu)}
 .nut{display:flex;gap:6px;align-items:center}
 .nut button{font:600 15px Signika,"Segoe UI",sans-serif;min-height:44px;min-width:44px;padding:0 12px;border:2px solid var(--chu);background:none;color:var(--chu);border-radius:6px;cursor:pointer;white-space:nowrap}
-.nut .chay{background:var(--than);border-color:var(--than);color:var(--mat)}
-.nut .km{margin-left:auto;font-size:14px;color:var(--phu);text-align:right;line-height:1.25}
+.nut .chay{flex:none;background:var(--than);border-color:var(--than);color:var(--mat)}
+.nut .km{margin-left:auto;min-width:0;font-size:14px;color:var(--phu);text-align:right;line-height:1.25}
 .bai{padding:26px 18px 30px}
 h1{font-size:34px;line-height:1.12;font-weight:700}
 .mo{margin-top:12px;max-width:36em}
@@ -179,7 +179,7 @@ function chon(c,nhay){
  $('#cn').textContent=D.cau[i];
  var h=D.dd[i].map(function(d){return'<p><b>'+esc(d.hien||d.ten)+'.</b> '+esc(d.nay)+(d.m==='c'?' <i>Chưa ghim.</i>':'')+'</p>'}).concat(D.tu[i].map(function(d){return'<p><b>'+esc(d.ten)+'</b>: '+esc(d.nay)+'.</p>'}));
  $('#gi').innerHTML=h.join('')||'<p><i>Câu này không nhắc nơi nào.</i></p>';$('#gi').scrollTop=0;
- $('#km').textContent='Câu '+(i+1)+'/'+D.cau.length+', chừng '+Math.round(D.neo[i]*D.km/10)*10+' km';
+ $('#km').textContent='Câu '+(i+1)+'/'+D.cau.length+', chừng '+Math.round(D.neo[i]*D.km/10)*10+'\u00a0km';
  $('#truoc').disabled=i===0;$('#sau').disabled=i===D.cau.length-1;
  dich=nhinDen(i);tDich=D.neo[i];
  if(nhay){cam={x:dich.x,y:dich.y,s:dich.s};t=tDich;ve()}else if(!raf)raf=requestAnimationFrame(buoc)
