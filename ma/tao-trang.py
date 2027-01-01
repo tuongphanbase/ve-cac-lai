@@ -34,7 +34,7 @@ js=json.dumps(J,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 km=round(D['cum'][-1]*D['km']/10)*10
 GHE='''<g id="ghe"><path class="s1" d="M-4-9C-20-22-20-44-3-58L1-9Z"/><path class="s2" d="M4-9C-6-26-4-52 8-66 26-46 26-24 22-9Z"/><path class="s1" d="M-24-10C-34-20-34-34-23-44L-19-10Z"/><path class="cot" d="M2-8V-62M-21-9V-46M9-9V-68"/><path class="than" d="M-40-14C-34-8-22-6 0-6 20-6 32-9 42-18 40-2 30 8 14 9H-18C-30 8-37-1-40-14Z"/><path class="vien" d="M-39-11C-32-5-20-3 0-3 20-3 32-6 41-14"/><ellipse class="mt" cx="29" cy="0" rx="5" ry="3.4"/><circle class="ng" cx="30" cy="0" r="1.8"/><path class="song" d="M-46 10q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/></g>'''
 T=f'''<!doctype html>
-<html lang="vi">
+<html lang="vi" data-rt-toi>
 <head>
 <meta charset="utf-8">
 <title>Hải trình Vè các lái</title>
@@ -47,6 +47,8 @@ T=f'''<!doctype html>
 .s1{{fill:var(--buom)}}.s2{{fill:var(--buom2)}}.cot{{stroke:var(--chu);stroke-width:1.6;fill:none}}.than{{fill:var(--than)}}.vien{{stroke:#fff;stroke-width:2.2;fill:none}}.mt{{fill:#fff}}.ng{{fill:#111}}.song{{stroke:var(--bo);stroke-width:2;fill:none;stroke-linecap:round}}
 @media (prefers-reduced-motion:no-preference){{#ghe{{animation:l 3.4s ease-in-out infinite;transform-origin:0 6px}}@keyframes l{{0%,100%{{transform:rotate(-2deg)}}50%{{transform:rotate(2.4deg) translateY(1.5px)}}}}}}
 </style>
+<link rel="stylesheet" href="/retro/retro.css?v=3">
+<script src="/retro/retro.js?v=3" defer></script>
 </head>
 <body>
 <main>
